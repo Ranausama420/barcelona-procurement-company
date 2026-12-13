@@ -1,13 +1,15 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Activity, Braces, Plus, X, Menu, Globe2, ShieldCheck, Layers3, Workflow, Linkedin, Copy, Check, Building2, ChartNoAxesCombined, Package, Wrench, Users, ShoppingBag, ExternalLink } from 'lucide-react';
-import { siteConfig, services } from './siteConfig';
+import { siteConfig } from './siteConfig';
+import { ServiceCards, ServiceLanding, ServicesIndex } from './servicePages';
 import './styles.css';
+import './servicePages.css';
 
 const asset = (name) => `${import.meta.env.BASE_URL}${name}`;
 
 function Brand({ footer = false }) {
-  return <a href="#home" className={`brand ${footer ? 'brand-footer' : ''}`} aria-label={`${siteConfig.name} home`}>
+  return <a href="./#home" className={`brand ${footer ? 'brand-footer' : ''}`} aria-label={`${siteConfig.name} home`}>
     <img src={asset(siteConfig.logo)} alt="" width="40" height="40" />
     <span><strong>{siteConfig.shortName}</strong><small>{siteConfig.descriptor}</small></span>
   </a>;
@@ -86,23 +88,6 @@ function OrbitVisual() {
   </div>;
 }
 
-function ServiceDialog({ service, onClose, onEnquire }) {
-  const ref = useRef(null);
-  useEffect(() => {
-    if (service && !ref.current.open) ref.current.showModal();
-    if (!service && ref.current.open) ref.current.close();
-  }, [service]);
-  return <dialog ref={ref} className="modal service-dialog" onCancel={onClose} onClick={e => { if (e.target === ref.current) onClose(); }} aria-labelledby="service-dialog-title">
-    {service && <><button className="icon-button modal-close" onClick={onClose} aria-label="Close service details"><X/></button>
-      <span className="eyebrow">{service.eyebrow}</span>
-      <h2 id="service-dialog-title">{service.name}</h2><p className="modal-lead">{service.summary}</p>
-      <h3>A starting point for our conversation</h3><ul className="deliverables">{service.deliverables.map(item => <li key={item}><Check size={18}/>{item}</li>)}</ul>
-      <p>{service.approach}</p><div className="service-note"><ShieldCheck size={20}/><p>{service.note}</p></div>
-      <button className="button button-primary" onClick={() => onEnquire(service.name)}>Prepare a project brief <Plus size={17}/></button>
-    </>}
-  </dialog>;
-}
-
 function BriefDialog({ open, initialService, onClose }) {
   const ref = useRef(null);
   const [copied, setCopied] = useState(false);
@@ -136,14 +121,16 @@ function BriefDialog({ open, initialService, onClose }) {
 }
 
 function App() {
+  const pathname = window.location.pathname;
+  const page = pathname.endsWith('/healthcare-billing.html') ? 'healthcare' : pathname.endsWith('/it-software.html') ? 'technology' : pathname.endsWith('/services.html') ? 'services' : 'home';
+  const isHome = page === 'home';
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
-  const [service, setService] = useState(null);
   const [briefOpen, setBriefOpen] = useState(false);
   const [briefService, setBriefService] = useState('General enquiry');
   const [faqOpen, setFaqOpen] = useState(0);
   const [scrolled, setScrolled] = useState(false);
-  const enquire = (name = 'General enquiry') => { setService(null); setBriefService(name); setBriefOpen(true); setMenuOpen(false); };
+  const enquire = (name = 'General enquiry') => { setBriefService(name); setBriefOpen(true); setMenuOpen(false); };
   useEffect(() => {
     const change = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', change, { passive: true }); change();
@@ -153,7 +140,7 @@ function App() {
     document.querySelectorAll('main > section[id]').forEach(section => observer.observe(section));
     return () => { window.removeEventListener('scroll', change); window.removeEventListener('keydown', key); observer.disconnect(); };
   }, []);
-  const navigation = [['services', 'Our focus'], ['approach', 'Our approach'], ['founder', 'Our founder'], ['vision', 'The bigger picture']];
+  const navigation = [['services', 'Our services', './services.html'], ['approach', 'Our approach', './#approach'], ['founder', 'Our founder', './#founder'], ['vision', 'The bigger picture', './#vision']];
   const future = [[ChartNoAxesCombined, 'Accounts & finance'], [Package, 'Procurement & supply chain'], [Wrench, 'Engineering'], [Users, 'Management advisory'], [ShoppingBag, 'Ecommerce']];
   const faqs = [
     ['What does the group focus on first?', 'Healthcare billing support and IT & software are our initial service directions. Other capabilities are part of a longer-term vision and are clearly marked as planned.'],
@@ -164,31 +151,25 @@ function App() {
   return <>
     <a className="skip-link" href="#main">Skip to content</a>
     <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}><div className="container header-inner"><Brand/>
-      <nav className="desktop-nav" aria-label="Main navigation">{navigation.map(([id, label]) => <a key={id} href={`#${id}`} aria-current={activeSection === id ? 'location' : undefined}>{label}</a>)}</nav>
+      <nav className="desktop-nav" aria-label="Main navigation">{navigation.map(([id, label, href]) => <a key={id} href={href} aria-current={(isHome ? activeSection === id : id === 'services') ? 'location' : undefined}>{label}</a>)}</nav>
       <button className="button header-cta" onClick={() => enquire()}>Let’s talk <Plus size={16}/></button>
       <button className="icon-button menu-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button>
-    </div>{menuOpen && <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">{navigation.map(([id, label]) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>{label}</a>)}<button className="button button-primary" onClick={() => enquire()}>Let’s talk</button></nav>}</header>
+    </div>{menuOpen && <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">{navigation.map(([id, label, href]) => <a key={id} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}<button className="button button-primary" onClick={() => enquire()}>Let’s talk</button></nav>}</header>
 
     <main id="main">
+      {!isHome ? (page === 'services' ? <ServicesIndex onEnquire={enquire}/> : <ServiceLanding type={page} onEnquire={enquire}/>) : <>
       <section id="home" className="hero"><div className="hero-grid" aria-hidden="true"/><div className="container hero-inner">
         <div className="hero-copy"><div className="eyebrow hero-eyebrow"><span className="mini-line"/> Independent thinking. Connected delivery.</div>
           <h1>Expertise that<br/>moves business<br/><em>forward.</em></h1>
-          <p className="hero-description">Commercial perspective meets digital possibility. A founder-led consultancy connecting healthcare operations, technology and the people behind them.</p>
-          <div className="hero-actions"><a className="button button-primary" href="#services">Explore our focus <Plus size={18}/></a><a className="button button-quiet" href="#founder">Meet our founder</a></div>
+          <p className="hero-description">Healthcare billing support and IT & software. Practical services that connect stronger operations with better digital tools.</p>
+          <div className="hero-service-links"><a href="./healthcare-billing.html"><Activity size={17}/>Healthcare billing support</a><a href="./it-software.html"><Braces size={17}/>IT & software</a></div>
+          <div className="hero-actions"><a className="button button-primary" href="#services">Explore our services <Plus size={18}/></a><a className="button button-quiet" href="#founder">Meet our founder</a></div>
           <div className="hero-footnote"><span className="small-diamond"/> One group. A connected way of thinking.</div>
         </div><OrbitVisual/>
       </div><div className="container hero-bottom"><span>Built on perspective. Designed for progress.</span><a href="#services" className="scroll-cue">Discover the group <span aria-hidden="true">↓</span></a></div></section>
 
-      <div className="perspective-strip"><div className="container perspective-inner"><span>A family-led vision.<br/><strong>An international perspective.</strong></span><div><span>Pakistan</span><i/><span>United Kingdom</span><i/><span>Canada</span></div><p>Family connections across borders.<br/>A shared ambition to build something useful.</p></div></div>
-
-      <section id="services" className="section services-section"><div className="container"><div className="section-intro"><div><span className="eyebrow">Our initial focus</span><h2>Two disciplines.<br/><span className="muted">One connected partner.</span></h2></div><p>We start where operational understanding and digital capability can make a practical difference. Focused services, under one consultancy.</p></div>
-        <div className="service-grid"><article className="service-card healthcare-card"><div className="service-top"><span className="service-type">Healthcare operations</span><Activity size={27} strokeWidth={1.4}/></div><h3>Clarity behind<br/>the care.</h3><p>Healthcare billing support shaped around reporting, reconciliation and operational visibility.</p>
-          <div className="reconciliation-visual" aria-label="Illustrative reconciliation workflow"><div><span>Payment records</span><span className="visual-tag">Review</span></div><div className="visual-track"><span/><span/><span/><span/><span/></div><div><span>Exceptions identified</span><Check size={16}/></div></div>
-          <div className="service-bottom"><span>Healthcare billing support</span><button className="round-button" aria-label="Explore healthcare billing support" onClick={() => setService(services.healthcare)}><Plus size={22}/></button></div>
-        </article><article className="service-card technology-card"><div className="service-top"><span className="service-type">IT & software</span><Braces size={27} strokeWidth={1.4}/></div><h3>Better systems.<br/>More possibility.</h3><p>Websites, applications, automation and AI tools built around real business problems.</p>
-          <div className="workflow-visual" aria-label="Illustrative connected software workflow"><div className="workflow-node"><Layers3 size={22}/></div><div className="workflow-connector"/><div className="workflow-node workflow-node-main"><Braces size={27}/></div><div className="workflow-connector"/><div className="workflow-node"><ChartNoAxesCombined size={22}/></div><span>Connect. Build. Improve.</span></div>
-          <div className="service-bottom"><span>Digital solutions</span><button className="round-button" aria-label="Explore IT and software" onClick={() => setService(services.technology)}><Plus size={22}/></button></div>
-        </article></div><div className="services-caption"><ShieldCheck size={17}/><p>Clear scope. Relevant expertise. Appropriate safeguards before delivery.</p><span>Built around your business.</span></div>
+      <section id="services" className="section services-section"><div className="container"><div className="section-intro"><div><span className="eyebrow">Our services</span><h2>Healthcare billing.<br/>IT & software.<br/><span className="muted">One connected partner.</span></h2></div><div className="services-intro-copy"><p>Explore focused support for healthcare operations and digital solutions for your business. Each service has a clear scope and a practical path to delivery.</p><a className="text-link" href="./services.html">View all services <Plus size={17}/></a></div></div>
+        <ServiceCards/><div className="services-caption"><ShieldCheck size={17}/><p>Clear scope. Relevant expertise. Appropriate safeguards before delivery.</p><span>Built around your business.</span></div>
       </div></section>
 
       <section id="approach" className="section approach-section"><div className="container approach-layout"><div><span className="eyebrow">Our approach</span><h2>Start with clarity.<br/><span className="muted">Build with purpose.</span></h2><p className="section-body">Useful work starts with the right questions. We bring structure to the conversation before moving into delivery.</p><button className="text-link" onClick={() => enquire()}>Tell us what you’re working on <Plus size={17}/></button></div><div className="approach-steps">{[[Globe2,'Understand the context','Listen to the business, map the workflow and identify what needs to change.'],[Layers3,'Define a useful outcome','Agree the deliverable, expertise, responsibilities and conditions for starting.'],[Workflow,'Build, review and improve','Make progress visible, review the output and shape the next step together.']].map(([Icon,title,copy]) => <article key={title}><div className="step-icon"><Icon size={23} strokeWidth={1.5}/></div><div><h3>{title}</h3><p>{copy}</p></div></article>)}</div></div></section>
@@ -202,10 +183,10 @@ function App() {
       <section className="section faq-section"><div className="container faq-layout"><div><span className="eyebrow">Good questions</span><h2>A clearer<br/><span className="muted">starting point.</span></h2></div><div className="faq-list">{faqs.map(([question,answer],i) => <article className={`faq-item ${faqOpen === i ? 'is-open' : ''}`} key={question}><h3><button aria-expanded={faqOpen === i} aria-controls={`faq-answer-${i}`} onClick={() => setFaqOpen(faqOpen === i ? null : i)}>{question}<Plus size={20}/></button></h3><div id={`faq-answer-${i}`} hidden={faqOpen !== i}><p>{answer}</p></div></article>)}</div></div></section>
 
       <section id="contact" className="contact-section"><div className="container contact-inner"><div><span className="eyebrow">Let’s start with a conversation</span><h2>What’s your<br/><em>next move?</em></h2><p>Tell us what you want to improve, build or explore.<br/>A useful conversation starts with a little context.</p></div><div className="contact-actions"><button className="button button-dark" onClick={() => enquire()}>Prepare a project brief <Plus size={18}/></button><a className="contact-link" href={siteConfig.founder.linkedin} target="_blank" rel="noreferrer"><Linkedin size={18}/> Connect with Rana on LinkedIn</a><small>Business enquiries only.<br/>Please do not send patient records or sensitive information.</small></div></div></section>
+      </>}
     </main>
 
-    <footer className="site-footer"><div className="container"><div className="footer-top"><Brand footer/><p>Expertise, connected.<br/>Possibility, considered.</p><a href="#home" className="back-top">Back to top ↑</a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} {siteConfig.name}</span><span>Working brand · Concept preview</span><span>Healthcare operations & digital capability</span></div></div></footer>
-    <ServiceDialog service={service} onClose={() => setService(null)} onEnquire={enquire}/>
+    <footer className="site-footer"><div className="container"><div className="footer-service-links"><a href="./services.html">All services</a><a href="./healthcare-billing.html">Healthcare billing support</a><a href="./it-software.html">IT & software</a></div><div className="footer-top"><Brand footer/><p>Expertise, connected.<br/>Possibility, considered.</p><a href={isHome ? '#home' : '#main'} className="back-top">Back to top ↑</a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} {siteConfig.name}</span><span>Working brand · Concept preview</span><span>Healthcare operations & digital capability</span></div></div></footer>
     <BriefDialog open={briefOpen} initialService={briefService} onClose={() => setBriefOpen(false)}/>
   </>;
 }

@@ -2,6 +2,17 @@
 
 A responsive React + Vite concept website for a founder-led consultancy. Initial service directions are healthcare billing support and IT/software; future areas are visibly labelled as planned.
 
+Live website: https://ranausama420.github.io/rana-consultancy-group/
+
+## Pages
+
+- `index.html`: homepage with prominent service cards, founder background and future capabilities.
+- `services.html`: service directory.
+- `healthcare-billing.html`: healthcare support capabilities, deliverables and engagement process.
+- `it-software.html`: software capabilities, deliverables and engagement process.
+
+Each page is emitted as a real HTML entry for GitHub Pages, so direct links and refreshes work without a server-side routing fallback. Service content and visuals live in `src/servicePages.jsx`; their styling is in `src/servicePages.css`.
+
 ## Run locally
 
 ```sh
@@ -31,7 +42,7 @@ In repository **Settings → Pages**, select **GitHub Actions** as the publishin
 ## Working interactions
 
 - Responsive navigation with keyboard and mobile support.
-- Healthcare and IT service-detail dialogs.
+- Dedicated healthcare and IT service pages, with a services directory.
 - Project-brief builder with field validation and clipboard copy, followed by a public LinkedIn contact link.
 - Expandable FAQs and reduced-motion support.
 - No backend, patient-record collection, paid service, external form processor or automatic messaging is configured. The form explicitly explains that copying does not send a message.
