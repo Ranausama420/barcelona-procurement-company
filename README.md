@@ -1,2 +1,56 @@
-# rana-consultancy-group
-React website proof of concept for Rana Consultancy Group: healthcare billing support and IT services.
+# Rana Consultancy Group
+
+A responsive React + Vite concept website for a founder-led consultancy. Initial service directions are healthcare billing support and IT/software; future areas are visibly labelled as planned.
+
+## Run locally
+
+```sh
+npm install
+npm run dev
+```
+
+Production check:
+
+```sh
+npm run build
+npm run preview
+```
+
+## Publish
+
+In repository **Settings → Pages**, select **GitHub Actions** as the publishing source. The included workflow builds and deploys each push to `main`. The relative Vite base supports the GitHub Pages repository path and a future custom domain.
+
+## Change the working brand
+
+- Edit `src/siteConfig.js` for the company name, founder content and public profile link.
+- Replace `public/brand-mark.svg` to change the mark in the header and footer. The same file supplies the favicon.
+- Replace `public/rana-saeed-ahmed.jpg` to change the portrait.
+- Update the title and social metadata in `index.html` when selecting the final name.
+- Theme colours and layout are in `src/styles.css`.
+
+## Working interactions
+
+- Responsive navigation with keyboard and mobile support.
+- Healthcare and IT service-detail dialogs.
+- Project-brief builder with field validation and clipboard copy, followed by a public LinkedIn contact link.
+- Expandable FAQs and reduced-motion support.
+- No backend, patient-record collection, paid service, external form processor or automatic messaging is configured. The form explicitly explains that copying does not send a message.
+
+## Content and scope
+
+This is a working-brand concept preview, not evidence of incorporation, customers, completed service engagements or HIPAA certification. No fabricated testimonials or outcome metrics are included.
+
+Founder background is a short paraphrase of the supplied public professional profile. Employment references do not imply company endorsement or a client relationship. Exact career dates and unsupported titles are intentionally excluded.
+
+Sources:
+
+- [Rana Saeed Ahmed's professional profile](https://www.linkedin.com/in/rana-saeed-ahmed-mcips-49b37a1b/)
+- [Vite GitHub Pages deployment guidance](https://vite.dev/guide/static-deploy.html#github-pages)
+- [GitHub Pages custom workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+
+Visual references, without copied brand assets or affiliation:
+
+- [BCG](https://www.bcg.com/) — consultancy information hierarchy and confident typography.
+- [Thoughtworks](https://www.thoughtworks.com/) — technology-service positioning and editorial layouts.
+
+The founder portrait was supplied by the project owner for this website. The temporary brand mark is project-created. Icons use Lucide (ISC); fonts use Google Fonts (DM Sans and Manrope, open font licences), with local system fallbacks.
