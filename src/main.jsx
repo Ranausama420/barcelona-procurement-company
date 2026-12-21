@@ -16,6 +16,98 @@ function Brand({ theme, footer = false }) {
   </a>;
 }
 
+function OrbitVisual({ theme }) {
+  const canvasRef = useRef(null);
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const context = canvas.getContext('2d');
+    if (!context) return;
+    let frame, width = 0, height = 0, visible = true;
+    const light = theme === 'light';
+    const accent = light ? '139,99,39' : '205,244,122';
+    const secondary = light ? '145,120,76' : '148,170,155';
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const scheduleDraw = () => {
+      if (frame === undefined) frame = requestAnimationFrame(draw);
+    };
+    const resize = () => {
+      const bounds = canvas.getBoundingClientRect();
+      width = bounds.width; height = bounds.height;
+      const scale = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = width * scale; canvas.height = height * scale;
+      context.setTransform(scale, 0, 0, scale, 0, 0);
+      scheduleDraw();
+    };
+    const points = Array.from({ length: 310 }, (_, i) => {
+      const phi = Math.acos(1 - 2 * (i + .5) / 310);
+      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+      return [Math.sin(phi) * Math.cos(theta), Math.cos(phi), Math.sin(phi) * Math.sin(theta)];
+    });
+    function draw(time) {
+      frame = undefined;
+      if (!visible || width === 0 || height === 0) return;
+      context.clearRect(0, 0, width, height);
+      const cx = width * .5, cy = height * .49, radius = Math.min(width, height) * .29;
+      const angle = reduced ? .5 : time * .000065;
+      const glow = context.createRadialGradient(cx, cy, 10, cx, cy, radius * 2.2);
+      glow.addColorStop(0, `rgba(${accent},.08)`);
+      glow.addColorStop(1, `rgba(${accent},0)`);
+      context.fillStyle = glow; context.fillRect(0, 0, width, height);
+      context.save(); context.translate(cx, cy); context.rotate(-.55);
+      for (let i = 0; i < 3; i++) {
+        context.beginPath(); context.ellipse(0, 0, radius * (1.42 + i * .14), radius * (.50 + i * .1), 0, 0, Math.PI * 2);
+        context.strokeStyle = i === 0 ? `rgba(${accent},.32)` : `rgba(${secondary},.21)`; context.lineWidth = .8; context.stroke();
+      }
+      context.restore();
+      const projected = points.map(([x, y, z]) => {
+        const rx = x * Math.cos(angle) + z * Math.sin(angle);
+        const rz = -x * Math.sin(angle) + z * Math.cos(angle);
+        return { x: cx + rx * radius, y: cy + y * radius, z: rz };
+      });
+      projected.forEach((p, i) => {
+        if (p.z > .15) {
+          for (let j = i + 1; j < projected.length; j++) {
+            const q = projected[j];
+            const distance = Math.hypot(p.x - q.x, p.y - q.y);
+            if (q.z > .15 && distance < radius * .18) {
+              context.beginPath(); context.moveTo(p.x, p.y); context.lineTo(q.x, q.y);
+              context.strokeStyle = `rgba(${accent},${.12 * (1 - distance / (radius * .18))})`; context.lineWidth = .6; context.stroke();
+            }
+          }
+        }
+        context.beginPath(); context.arc(p.x, p.y, p.z > .7 ? 1.8 : 1.1, 0, Math.PI * 2);
+        context.fillStyle = `rgba(${accent},${.14 + (p.z + 1) * .32})`; context.fill();
+      });
+      const t = reduced ? 1.3 : time * .0002;
+      [[1.55, .64, t], [1.42, .5, t + Math.PI]].forEach(([rx, ry, a]) => {
+        const x = Math.cos(a) * radius * rx, y = Math.sin(a) * radius * ry;
+        const px = cx + x * Math.cos(-.55) - y * Math.sin(-.55), py = cy + x * Math.sin(-.55) + y * Math.cos(-.55);
+        context.beginPath(); context.arc(px, py, 4, 0, Math.PI * 2); context.fillStyle = `rgb(${accent})`; context.fill();
+      });
+      if (!reduced) scheduleDraw();
+    }
+    resize();
+    const observer = new ResizeObserver(resize);
+    observer.observe(canvas);
+    const visibility = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) scheduleDraw();
+    });
+    visibility.observe(canvas);
+    return () => {
+      if (frame !== undefined) cancelAnimationFrame(frame);
+      observer.disconnect();
+      visibility.disconnect();
+    };
+  }, [theme]);
+  return <div className="orbit-visual" aria-label="Illustration of connected expertise across borders" role="img">
+    <canvas ref={canvasRef} aria-hidden="true" />
+    <div className="orbit-label orbit-label-top"><span className="orbit-label-icon"><Layers3 size={17}/></span> Connected expertise</div>
+    <div className="orbit-label orbit-label-bottom"><span className="orbit-label-icon"><Globe2 size={17}/></span> A global perspective</div>
+    <div className="orbit-caption"><span/> PEOPLE. PROCESS. POSSIBILITY.</div>
+  </div>;
+}
+
 function BriefDialog({ open, initialService, onClose }) {
   const ref = useRef(null);
   const [copied, setCopied] = useState(false);
@@ -119,9 +211,7 @@ function App() {
           <div className="hero-actions"><a className="button button-primary" href="#services">Explore our services <Plus size={18}/></a><a className="button button-quiet" href="#founder">Meet our founder</a></div>
           <div className="hero-footnote"><span className="small-diamond"/> One group. A connected way of thinking.</div>
         </div>
-        <div className="hero-brand-art">
-          <img src={asset(siteConfig.artwork[theme].lockup)} alt={siteConfig.name} fetchPriority="high"/>
-        </div>
+        <OrbitVisual theme={theme}/>
       </div><div className="container hero-bottom"><span>Built on perspective. Designed for progress.</span><a href="#services" className="scroll-cue">Discover the group <span aria-hidden="true">↓</span></a></div></section>
 
       <section id="services" className="section services-section"><div className="container"><div className="section-intro"><div><span className="eyebrow">Our services</span><h2>Healthcare billing.<br/>IT & software.<br/><span className="muted">One connected partner.</span></h2></div><div className="services-intro-copy"><p>Explore focused support for healthcare operations and digital solutions for your business. Each service has a clear scope and a practical path to delivery.</p><a className="text-link" href="./services.html">View all services <Plus size={17}/></a></div></div>
@@ -142,7 +232,11 @@ function App() {
       </>}
     </main>
 
-    <footer className="site-footer"><div className="container"><div className="footer-service-links"><a href="./services.html">All services</a><a href="./healthcare-billing.html">Healthcare billing support</a><a href="./it-software.html">IT & software</a></div><div className="footer-top"><Brand theme={theme} footer/><p>Expertise, connected.<br/>Possibility, considered.</p><a href={isHome ? '#home' : '#main'} className="back-top">Back to top ↑</a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} {siteConfig.name}</span><span>Independent consultancy</span><span>Healthcare operations & digital capability</span></div></div></footer>
+    <footer className="site-footer"><div className="container">
+      <div className="footer-brand-art">
+        <img src={asset(siteConfig.artwork[theme].lockup)} alt={siteConfig.name} width="1280" height="428" loading="lazy" decoding="async"/>
+      </div>
+      <div className="footer-service-links"><a href="./services.html">All services</a><a href="./healthcare-billing.html">Healthcare billing support</a><a href="./it-software.html">IT & software</a></div><div className="footer-top"><Brand theme={theme} footer/><p>Expertise, connected.<br/>Possibility, considered.</p><a href={isHome ? '#home' : '#main'} className="back-top">Back to top ↑</a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} {siteConfig.name}</span><span>Independent consultancy</span><span>Healthcare operations & digital capability</span></div></div></footer>
     <BriefDialog open={briefOpen} initialService={briefService} onClose={() => setBriefOpen(false)}/>
   </>;
 }

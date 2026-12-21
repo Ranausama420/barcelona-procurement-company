@@ -36,7 +36,9 @@
 
 .hero h1 { font-size: clamp(3.15rem, 5.8vw, 6.1rem); }
 
-.hero-brand-art {
+.footer-brand-art {
+  width: min(100%, 560px);
+  margin: 0 auto clamp(28px, 4vw, 52px);
   overflow: hidden;
   border-radius: 18px;
   border: 1px solid var(--brand-edge);
@@ -44,10 +46,14 @@
   box-shadow: 0 18px 72px -32px var(--brand-shadow);
 }
 
-.hero-brand-art img {
+.footer-brand-art img {
   width: 100%;
-  aspect-ratio: 320 / 107;
-  object-fit: contain;
+  height: auto;
+}
+
+.hero .orbit-visual {
+  height: clamp(320px, 43vw, 550px);
+  margin: 0;
 }
 
 :root[data-theme="light"] {
@@ -129,6 +135,13 @@
 }
 
 :root[data-theme="light"] .hero-eyebrow { color: var(--lime); }
+:root[data-theme="light"] .orbit-label {
+  background: #fffaf0ee;
+  border-color: #c5b391;
+  color: var(--ink);
+  box-shadow: 0 10px 30px #65533116;
+}
+:root[data-theme="light"] :is(.orbit-label-icon,.orbit-caption) { color: var(--lime); }
 :root[data-theme="light"] .hero-service-links a { color: var(--ink); border-color: #bcab8b; background: #fffdf7b8; }
 :root[data-theme="light"] .hero-service-links a:hover { background: #f1e8d3; border-color: var(--lime); }
 
@@ -216,7 +229,7 @@
 @media (max-width: 750px) {
   .hero-inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; min-height: auto; }
   .hero h1 { font-size: clamp(2.85rem, 11vw, 4.6rem); }
-  .hero-brand-art { width: 100%; max-width: 585px; }
+  .hero .orbit-visual { height: clamp(255px, 64vw, 400px); }
   .hero-actions { flex-wrap: wrap; }
   .hero-bottom { margin-top: 26px; }
   .contact-inner h2 { font-size: clamp(2.65rem, 13vw, 4.1rem); }
