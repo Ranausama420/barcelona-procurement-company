@@ -1,15 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        if (localStorage.getItem('barcelona-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+        }
+      } catch {
+        // Dark is the default when preferences cannot be read.
+      }
+    </script>
     <meta name="theme-color" content="#080b0f" />
-    <meta name="description" content="Rana Consultancy Group brings commercial perspective and digital capability together. Explore our healthcare billing support and IT & software service directions." />
-    <meta property="og:title" content="Rana Consultancy Group | Expertise, connected." />
+    <meta name="description" content="Barcelona Procurement Company brings commercial perspective and digital capability together. Explore our healthcare billing support and IT & software service directions." />
+    <meta property="og:title" content="Barcelona Procurement Company | Expertise, connected." />
     <meta property="og:description" content="A founder-led consultancy connecting healthcare operations, technology and practical commercial thinking." />
     <meta property="og:type" content="website" />
-    <link rel="icon" type="image/svg+xml" href="./brand-mark.svg" />
-    <title>Rana Consultancy Group — Expertise, connected.</title>
+    <link rel="icon" type="image/webp" href="./brand/dark-icon.webp" />
+    <title>Barcelona Procurement Company — Expertise, connected.</title>
   </head>
   <body>
     <div id="root"></div>

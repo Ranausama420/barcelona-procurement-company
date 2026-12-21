@@ -1,15 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        if (localStorage.getItem('barcelona-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+        }
+      } catch {
+        // Dark is the default when preferences cannot be read.
+      }
+    </script>
     <meta name="theme-color" content="#080b0f" />
-    <meta name="description" content="Explore healthcare billing support, websites, business software, automation and AI-assisted tools from Rana Consultancy Group." />
-    <meta property="og:title" content="Our Services — Rana Consultancy Group" />
-    <meta property="og:description" content="Explore healthcare billing support, websites, business software, automation and AI-assisted tools from Rana Consultancy Group." />
+    <meta name="description" content="Explore healthcare billing support, websites, business software, automation and AI-assisted tools from Barcelona Procurement Company." />
+    <meta property="og:title" content="Our Services — Barcelona Procurement Company" />
+    <meta property="og:description" content="Explore healthcare billing support, websites, business software, automation and AI-assisted tools from Barcelona Procurement Company." />
     <meta property="og:type" content="website" />
-    <link rel="icon" type="image/svg+xml" href="./brand-mark.svg" />
-    <title>Our Services — Rana Consultancy Group</title>
+    <link rel="icon" type="image/webp" href="./brand/dark-icon.webp" />
+    <title>Our Services — Barcelona Procurement Company</title>
   </head>
   <body>
     <div id="root"></div>

@@ -1,9 +1,12 @@
-// Update this file to replace the working company name, mark and founder content.
+// Update this file to update the company name, mark and founder content.
 export const siteConfig = {
-  name: 'Rana Consultancy Group',
-  shortName: 'Rana',
-  descriptor: 'Consultancy Group',
-  logo: 'brand-mark.svg',
+  name: 'Barcelona Procurement Company',
+  shortName: 'Barcelona',
+  descriptor: 'Procurement Company',
+  artwork: {
+    dark: { icon: 'brand/dark-icon.webp', lockup: 'brand/dark-lockup.webp' },
+    light: { icon: 'brand/light-icon.webp', lockup: 'brand/light-lockup.webp' },
+  },
   founder: {
     name: 'Rana Saeed Ahmed',
     designation: 'MCIPS',

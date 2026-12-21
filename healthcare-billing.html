@@ -1,15 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        if (localStorage.getItem('barcelona-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+        }
+      } catch {
+        // Dark is the default when preferences cannot be read.
+      }
+    </script>
     <meta name="theme-color" content="#080b0f" />
     <meta name="description" content="Explore billing workflow support, payment reconciliation, accounts-receivable tracking and operational reporting for healthcare teams." />
-    <meta property="og:title" content="Healthcare Billing Support — Rana Consultancy Group" />
+    <meta property="og:title" content="Healthcare Billing Support — Barcelona Procurement Company" />
     <meta property="og:description" content="Explore billing workflow support, payment reconciliation, accounts-receivable tracking and operational reporting for healthcare teams." />
     <meta property="og:type" content="website" />
-    <link rel="icon" type="image/svg+xml" href="./brand-mark.svg" />
-    <title>Healthcare Billing Support — Rana Consultancy Group</title>
+    <link rel="icon" type="image/webp" href="./brand/dark-icon.webp" />
+    <title>Healthcare Billing Support — Barcelona Procurement Company</title>
   </head>
   <body>
     <div id="root"></div>

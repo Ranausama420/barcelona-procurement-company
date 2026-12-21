@@ -1,8 +1,8 @@
-# Rana Consultancy Group
+# Barcelona Procurement Company
 
 A responsive React + Vite concept website for a founder-led consultancy. Initial service directions are healthcare billing support and IT/software; future areas are visibly labelled as planned.
 
-Live website: https://ranausama420.github.io/rana-consultancy-group/
+Live website: https://ranausama420.github.io/barcelona-procurement-company/
 
 ## Pages
 
@@ -31,13 +31,13 @@ npm run preview
 
 In repository **Settings → Pages**, select **GitHub Actions** as the publishing source. The included workflow builds and deploys each push to `main`. The relative Vite base supports the GitHub Pages repository path and a future custom domain.
 
-## Change the working brand
+## Brand and themes
 
 - Edit `src/siteConfig.js` for the company name, founder content and public profile link.
-- Replace `public/brand-mark.svg` to change the mark in the header and footer. The same file supplies the favicon.
+- The supplied dark and light icons and wordmarks live in public/brand/.
 - Replace `public/rana-saeed-ahmed.jpg` to change the portrait.
-- Update the title and social metadata in `index.html` when selecting the final name.
-- Theme colours and layout are in `src/styles.css`.
+- Each HTML entry has its own page title and social metadata.
+- Theme colours and branding layout live in src/themes.css. The theme control saves the selected mode across pages.
 
 ## Working interactions
 
@@ -64,4 +64,4 @@ Visual references, without copied brand assets or affiliation:
 - [BCG](https://www.bcg.com/) — consultancy information hierarchy and confident typography.
 - [Thoughtworks](https://www.thoughtworks.com/) — technology-service positioning and editorial layouts.
 
-The founder portrait was supplied by the project owner for this website. The temporary brand mark is project-created. Icons use Lucide (ISC); fonts use Google Fonts (DM Sans and Manrope, open font licences), with local system fallbacks.
+The founder portrait was supplied by the project owner for this website. The Barcelona logos were supplied by the project owner. Icons use Lucide (ISC); fonts use Google Fonts (DM Sans and Manrope, open font licences), with local system fallbacks.
