@@ -9,8 +9,8 @@ import './themes.css';
 
 const asset = (name) => `${import.meta.env.BASE_URL}${name}`;
 
-function Brand({ theme, footer = false }) {
-  return <a href="./#home" className={`brand ${footer ? 'brand-footer' : ''}`} aria-label={`${siteConfig.name} home`}>
+function Brand({ theme }) {
+  return <a href="./#home" className="brand" aria-label={`${siteConfig.name} home`}>
     <img src={asset(siteConfig.artwork[theme].icon)} alt="" width="40" height="40" />
     <span><strong>{siteConfig.shortName}</strong><small>{siteConfig.descriptor}</small></span>
   </a>;
@@ -232,11 +232,27 @@ function App() {
       </>}
     </main>
 
-    <footer className="site-footer"><div className="container">
-      <div className="footer-brand-art">
-        <img src={asset(siteConfig.artwork[theme].lockup)} alt={siteConfig.name} width="1280" height="428" loading="lazy" decoding="async"/>
+    <footer className="site-footer">
+      <div className="container">
+        <div className="footer-service-links">
+          <a href="./services.html">All services</a>
+          <a href="./healthcare-billing.html">Healthcare billing support</a>
+          <a href="./it-software.html">IT & software</a>
+        </div>
+        <div className="footer-top">
+          <a href="./#home" className="footer-brand-art" aria-label={`${siteConfig.name} home`}>
+            <img src={asset(siteConfig.artwork[theme].lockup)} alt={siteConfig.name} width="1280" height="428" loading="lazy" decoding="async"/>
+          </a>
+          <p>Expertise, connected.<br/>Possibility, considered.</p>
+          <a href={isHome ? '#home' : '#main'} className="back-top">Back to top ↑</a>
+        </div>
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} {siteConfig.name}</span>
+          <span>Independent consultancy</span>
+          <span>Healthcare operations & digital capability</span>
+        </div>
       </div>
-      <div className="footer-service-links"><a href="./services.html">All services</a><a href="./healthcare-billing.html">Healthcare billing support</a><a href="./it-software.html">IT & software</a></div><div className="footer-top"><Brand theme={theme} footer/><p>Expertise, connected.<br/>Possibility, considered.</p><a href={isHome ? '#home' : '#main'} className="back-top">Back to top ↑</a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} {siteConfig.name}</span><span>Independent consultancy</span><span>Healthcare operations & digital capability</span></div></div></footer>
+    </footer>
     <BriefDialog open={briefOpen} initialService={briefService} onClose={() => setBriefOpen(false)}/>
   </>;
 }
